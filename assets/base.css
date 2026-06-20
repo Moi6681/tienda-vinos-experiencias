@@ -4598,3 +4598,164 @@ details-disclosure > details {
   width: auto;
   border-radius: var(--border-radius-sm);
 }
+
+/* Badge temática */
+.badge-tematica {
+  display: inline-block;
+  padding: 0.2rem 0.625rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  font-family: var(--font-heading-family);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background-color: rgba(var(--color-primario), 0.1);
+  color: rgb(var(--color-primario));
+  margin-left: 0.25rem;
+}
+
+/* ===== MEJORAS VISUALES V2 ===== */
+
+/* Hero — tag, gradiente de fondo, ilustración SVG */
+.hero-principal {
+  background:
+    radial-gradient(ellipse at 80% 20%, rgba(143,179,57,0.10) 0%, transparent 55%),
+    radial-gradient(ellipse at 15% 80%, rgba(123,45,66,0.08) 0%, transparent 50%),
+    rgb(var(--color-fondo));
+}
+
+.hero-principal__tag {
+  display: inline-block;
+  background-color: rgba(var(--color-acento), 0.12);
+  color: rgb(var(--color-acento));
+  border: 1px solid rgba(var(--color-acento), 0.3);
+  padding: 0.35rem 1rem;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  font-family: var(--font-heading-family);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+  display: inline-block;
+}
+
+.hero-principal__acciones {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  flex-wrap: wrap;
+}
+
+.hero-principal__social-proof {
+  font-size: 0.875rem;
+  color: rgba(var(--color-texto), 0.55);
+  margin: 0;
+}
+
+.hero-principal__visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-principal__foto {
+  width: 100%;
+  border-radius: var(--border-radius-lg);
+  box-shadow: 0 20px 60px rgba(var(--color-primario), 0.2);
+}
+
+.hero-principal__ilustracion {
+  width: 100%;
+  max-width: 380px;
+  animation: flotar 4s ease-in-out infinite;
+}
+
+.hero-principal__ilustracion svg {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 20px 40px rgba(123,45,66,0.15));
+}
+
+@keyframes flotar {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-12px); }
+}
+
+@media (max-width: 768px) {
+  .hero-principal__acciones {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .hero-principal__ilustracion {
+    max-width: 260px;
+  }
+}
+
+/* Cómo funciona — emoji grande en lugar de número */
+.como-funciona__icono {
+  font-size: 2.75rem;
+  margin: 0 auto var(--spacing-sm);
+  display: block;
+  line-height: 1;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.15));
+}
+
+/* Reemplazar el círculo numérico por el emoji */
+.como-funciona__numero {
+  display: none;
+}
+
+/* Mejorar el spacing de los pasos */
+.como-funciona__paso {
+  padding: var(--spacing-md);
+  background: rgba(255,255,255,0.06);
+  border-radius: var(--border-radius-md);
+  transition: transform 0.2s ease;
+}
+
+.como-funciona__paso:hover {
+  transform: translateY(-4px);
+}
+
+/* Kits destacados — mejorar la sección */
+.kits-destacados__titulo::after {
+  content: ' 🍾';
+}
+
+/* Tarjeta producto — mejorar hover */
+.tarjeta-producto {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* Para quién — emoji grande */
+.para-quien__emoji {
+  font-size: 3rem;
+  line-height: 1;
+  margin-bottom: var(--spacing-sm);
+  filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+}
+
+/* Testimonios — añadir comillas decorativas */
+.testimonios__item::before {
+  content: '"';
+  display: block;
+  font-family: Georgia, serif;
+  font-size: 4rem;
+  color: rgba(var(--color-fondo), 0.2);
+  line-height: 0.8;
+  margin-bottom: 0.25rem;
+}
+
+/* Separador visual entre secciones */
+.como-funciona {
+  clip-path: polygon(0 0, 100% 2%, 100% 100%, 0 98%);
+  padding-top: calc(var(--spacing-xl) + 1rem);
+  padding-bottom: calc(var(--spacing-xl) + 1rem);
+}
+
+/* Badge temática mejorado */
+.badge-tematica {
+  vertical-align: middle;
+}
+

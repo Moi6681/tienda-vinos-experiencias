@@ -4,7 +4,7 @@
     <div class="como-funciona__pasos">
       {% for block in section.blocks %}
         <div class="como-funciona__paso" {{ block.shopify_attributes }}>
-          <div class="como-funciona__numero">{{ forloop.index }}</div>
+          <div class="como-funciona__icono">{{ block.settings.emoji }}</div>
           <h3 class="como-funciona__paso-titulo">{{ block.settings.titulo }}</h3>
           <p class="como-funciona__paso-desc">{{ block.settings.descripcion }}</p>
         </div>
@@ -32,6 +32,12 @@
       "settings": [
         {
           "type": "text",
+          "id": "emoji",
+          "label": "Emoji o icono",
+          "default": "🎁"
+        },
+        {
+          "type": "text",
           "id": "titulo",
           "label": "Título del paso",
           "default": "Elige tu kit"
@@ -49,9 +55,9 @@
     {
       "name": "Cómo funciona",
       "blocks": [
-        { "type": "paso", "settings": { "titulo": "Elige tu kit", "descripcion": "Principiante, intermedio o experto. Por uvas, regiones o maridajes." } },
-        { "type": "paso", "settings": { "titulo": "Reúne a tus amigos", "descripcion": "El kit llega a casa listo para abrir. Ni apps ni complicaciones." } },
-        { "type": "paso", "settings": { "titulo": "Abre y juega", "descripcion": "Catad, puntuad, reíros. Y aprended sin daros cuenta." } }
+        { "type": "paso", "settings": { "emoji": "🎁", "titulo": "Elige tu kit", "descripcion": "Principiante, intermedio o experto. Por uvas, regiones o maridajes." } },
+        { "type": "paso", "settings": { "emoji": "👥", "titulo": "Reúne a tus amigos", "descripcion": "El kit llega a casa listo para abrir. Ni apps ni complicaciones." } },
+        { "type": "paso", "settings": { "emoji": "🍷", "titulo": "Abre y juega", "descripcion": "Catad, puntuad, reíros. Y aprended sin daros cuenta." } }
       ]
     }
   ]

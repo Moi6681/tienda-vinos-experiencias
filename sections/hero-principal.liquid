@@ -1,16 +1,60 @@
 <section class="hero-principal" id="hero">
   <div class="hero-principal__contenido">
+    <span class="hero-principal__tag">🍷 Kits de cata</span>
     <h1 class="hero-principal__titulo">{{ section.settings.titulo }}</h1>
     <p class="hero-principal__subtitulo">{{ section.settings.subtitulo }}</p>
-    <a href="{{ section.settings.url_cta }}" class="btn-primario hero-principal__cta">
-      {{ section.settings.texto_cta }}
-    </a>
+    <div class="hero-principal__acciones">
+      <a href="{{ section.settings.url_cta }}" class="btn-primario hero-principal__cta">
+        {{ section.settings.texto_cta }}
+      </a>
+      <p class="hero-principal__social-proof">✦ Más de 500 kits enviados</p>
+    </div>
   </div>
-  {% if section.settings.imagen_kit != blank %}
-  <div class="hero-principal__imagen">
-    {{ section.settings.imagen_kit | image_url: width: 600 | image_tag: loading: 'eager', alt: 'Kit de cata de vino' }}
+  <div class="hero-principal__visual">
+    {% if section.settings.imagen_kit != blank %}
+      {{ section.settings.imagen_kit | image_url: width: 600 | image_tag: loading: 'eager', alt: 'Kit de cata de vino', class: 'hero-principal__foto' }}
+    {% else %}
+      <div class="hero-principal__ilustracion">
+        <svg viewBox="0 0 360 480" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- Círculos de fondo -->
+          <circle cx="180" cy="250" r="195" fill="rgba(123,45,66,0.06)"/>
+          <circle cx="180" cy="250" r="140" fill="rgba(143,179,57,0.05)"/>
+          <!-- Botella de vino -->
+          <g transform="translate(70, 30)">
+            <rect x="55" y="0" width="42" height="14" rx="7" fill="#7B2D42" opacity="0.85"/>
+            <rect x="61" y="12" width="30" height="55" rx="5" fill="#7B2D42" opacity="0.7"/>
+            <path d="M50,65 Q38,90 34,125 L34,370 Q34,390 76,390 Q118,390 118,370 L118,125 Q114,90 102,65 Z" fill="#7B2D42" opacity="0.22"/>
+            <path d="M36,215 Q35,228 35,242 L35,370 Q35,388 76,388 Q117,388 117,370 L117,242 Q117,228 116,215 Z" fill="#7B2D42" opacity="0.38"/>
+            <rect x="44" y="198" width="64" height="58" rx="6" fill="white" opacity="0.55"/>
+            <rect x="51" y="210" width="50" height="2" rx="1" fill="#7B2D42" opacity="0.35"/>
+            <rect x="51" y="218" width="36" height="1.5" rx="1" fill="#7B2D42" opacity="0.25"/>
+            <rect x="51" y="225" width="50" height="1.5" rx="1" fill="#7B2D42" opacity="0.25"/>
+            <circle cx="76" cy="239" r="9" fill="#8FB339" opacity="0.45"/>
+          </g>
+          <!-- Copa de vino -->
+          <g transform="translate(208, 90)">
+            <path d="M8,0 L82,0 Q77,65 60,88 Q50,102 50,120 L50,195 L72,195 L72,208 L18,208 L18,195 L40,195 L40,120 Q40,102 30,88 Q13,65 8,0 Z" fill="#7B2D42" opacity="0.17"/>
+            <path d="M11,42 L79,42 Q75,72 60,88 Q50,100 50,118 L40,118 Q40,100 30,88 Q15,72 11,42 Z" fill="#7B2D42" opacity="0.38"/>
+          </g>
+          <!-- Detalles decorativos -->
+          <circle cx="58" cy="90" r="7" fill="#8FB339" opacity="0.45"/>
+          <circle cx="305" cy="130" r="5" fill="#8FB339" opacity="0.4"/>
+          <circle cx="45" cy="370" r="6" fill="#7B2D42" opacity="0.2"/>
+          <circle cx="320" cy="320" r="8" fill="#8FB339" opacity="0.2"/>
+          <!-- Uvas decorativas -->
+          <circle cx="310" cy="400" r="11" fill="#7B2D42" opacity="0.18"/>
+          <circle cx="325" cy="390" r="11" fill="#7B2D42" opacity="0.15"/>
+          <circle cx="310" cy="378" r="11" fill="#7B2D42" opacity="0.18"/>
+          <circle cx="325" cy="368" r="11" fill="#7B2D42" opacity="0.15"/>
+          <circle cx="338" cy="390" r="11" fill="#7B2D42" opacity="0.12"/>
+          <!-- Estrellas -->
+          <text x="44" y="84" font-size="16" fill="#8FB339" opacity="0.7">✦</text>
+          <text x="298" y="124" font-size="11" fill="#8FB339" opacity="0.55">✦</text>
+          <text x="315" y="314" font-size="13" fill="#7B2D42" opacity="0.3">✦</text>
+        </svg>
+      </div>
+    {% endif %}
   </div>
-  {% endif %}
 </section>
 
 {% schema %}
