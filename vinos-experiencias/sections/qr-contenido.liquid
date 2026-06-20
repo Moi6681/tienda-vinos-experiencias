@@ -22,6 +22,11 @@
               <h3 class="qr-vino__nombre">{{ block.settings.nombre }}</h3>
               <span class="qr-vino__origen">{{ block.settings.origen }}</span>
             </div>
+            {% if block.settings.imagen != blank %}
+              <div class="qr-vino__imagen-botella">
+                {{ block.settings.imagen | image_url: width: 300 | image_tag: alt: block.settings.nombre, loading: 'lazy', class: 'qr-vino__img' }}
+              </div>
+            {% endif %}
             {% if block.settings.video_url != blank %}
               <div class="qr-vino__video">
                 <iframe src="{{ block.settings.video_url }}" frameborder="0" allowfullscreen loading="lazy"></iframe>
@@ -111,6 +116,7 @@
       "type": "vino",
       "name": "Vino",
       "settings": [
+        { "type": "image_picker", "id": "imagen", "label": "Imagen de la botella" },
         { "type": "text", "id": "nombre", "label": "Nombre del vino", "default": "Albariño Mar de Frades" },
         { "type": "text", "id": "origen", "label": "Origen", "default": "Rías Baixas, Galicia" },
         { "type": "url", "id": "video_url", "label": "URL del vídeo (YouTube embed o similar)" },
