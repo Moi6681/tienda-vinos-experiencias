@@ -22,8 +22,9 @@
       {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
     </title>
 
-    {% if page_description %}
-      <meta name="description" content="{{ page_description | escape }}">
+    <meta name="description" content="{% if page_description %}{{ page_description | escape }}{% else %}Kits de cata de vino para disfrutar con amigos. Aprende jugando con vinos seleccionados y materiales de cata. Desde 19,99 €.{% endif %}">
+    {% if product and product.featured_image %}
+      <meta property="og:image" content="{{ product.featured_image | image_url: width: 1200 }}">
     {% endif %}
 
     {% render 'meta-tags' %}

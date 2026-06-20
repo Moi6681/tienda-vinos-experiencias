@@ -1,23 +1,60 @@
 <style type="text/css">
-  .template-404 .title + * {
-    margin-top: 1rem;
+  .template-404-vinos {
+    text-align: center;
+    padding: 6rem 2rem;
   }
 
-  @media screen and (min-width: 750px) {
-    .template-404 .title + * {
-      margin-top: 2rem;
-    }
+  .template-404-vinos .icono-404 {
+    font-size: 4rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .template-404-vinos .titulo-404 {
+    font-size: 2rem;
+    color: rgb(var(--color-primario, 123, 45, 66));
+    margin-bottom: 1rem;
+  }
+
+  .template-404-vinos .subtexto-404 {
+    color: #666;
+    font-size: 1.1rem;
+    margin: 1rem 0 2rem;
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .template-404-vinos .btn-volver {
+    display: inline-block;
+    padding: 0.85rem 2rem;
+    background-color: rgb(var(--color-primario, 123, 45, 66));
+    color: #fff;
+    text-decoration: none;
+    border-radius: 4px;
+    font-weight: 600;
+    transition: opacity 0.2s ease;
+  }
+
+  .template-404-vinos .btn-volver:hover {
+    opacity: 0.85;
   }
 </style>
 
-<div class="template-404 page-width page-margin center">
-  <p>
-    {{ 'templates.404.subtext' | t }}
+<div class="template-404-vinos page-width">
+  <div class="icono-404">🍷</div>
+  <h1 class="titulo-404">Esta página no existe</h1>
+  <p class="subtexto-404">
+    Como los vinos buenos, algunas cosas no se pueden encontrar a la primera. Pero tenemos muchos kits de cata esperándote.
   </p>
-  <h1 class="title">
-    {{ 'templates.404.title' | t }}
-  </h1>
-  <a href="{{ routes.all_products_collection_url }}" class="button">
-    {{ 'general.continue_shopping' | t }}
+  <a href="{{ routes.root_url }}" class="btn-volver">
+    Volver al inicio
   </a>
 </div>
+
+{% schema %}
+{
+  "name": "Página 404",
+  "tag": "section",
+  "class": "section"
+}
+{% endschema %}
