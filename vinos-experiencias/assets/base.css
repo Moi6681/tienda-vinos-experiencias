@@ -4110,3 +4110,104 @@ details-disclosure > details {
   color: rgba(var(--color-fondo), 0.6);
   font-size: 0.875rem;
 }
+
+/* ===== CATÁLOGO ===== */
+.catalogo {
+  padding: var(--spacing-md) var(--spacing-md) var(--spacing-xl);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.catalogo__cabecera {
+  margin-bottom: var(--spacing-lg);
+}
+
+.catalogo__titulo {
+  font-size: clamp(1.75rem, 4vw, 3rem);
+}
+
+.catalogo__desc {
+  color: rgba(var(--color-texto), 0.7);
+  font-size: 1.0625rem;
+}
+
+.catalogo__layout {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: var(--spacing-lg);
+  align-items: start;
+}
+
+.catalogo__filtros {
+  position: sticky;
+  top: 100px;
+  background: rgb(var(--color-blanco));
+  border-radius: var(--border-radius-md);
+  padding: var(--spacing-md);
+  box-shadow: 0 2px 12px rgba(var(--color-texto), 0.06);
+}
+
+.catalogo__filtros-titulo {
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: rgba(var(--color-texto), 0.5);
+  margin-bottom: var(--spacing-md);
+}
+
+.catalogo__filtro-grupo {
+  margin-bottom: var(--spacing-md);
+}
+
+.catalogo__filtro-label {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: rgb(var(--color-primario));
+  margin-bottom: var(--spacing-xs);
+}
+
+.catalogo__filtro-opcion {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  padding: 0.25rem 0;
+  font-size: 0.9375rem;
+}
+
+.catalogo__filtro-opcion input {
+  accent-color: rgb(var(--color-acento));
+}
+
+.catalogo__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--spacing-md);
+}
+
+.catalogo__vacio {
+  text-align: center;
+  padding: var(--spacing-xl);
+  color: rgba(var(--color-texto), 0.5);
+}
+
+.catalogo__paginacion {
+  margin-top: var(--spacing-lg);
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .catalogo__layout {
+    grid-template-columns: 1fr;
+  }
+  .catalogo__filtros {
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-md);
+  }
+  .catalogo__filtro-grupo {
+    margin-bottom: 0;
+    min-width: 140px;
+  }
+}
