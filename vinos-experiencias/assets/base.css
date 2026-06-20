@@ -4211,3 +4211,184 @@ details-disclosure > details {
     min-width: 140px;
   }
 }
+
+/* ===== PRODUCTO DETALLE ===== */
+.producto-detalle__contenedor {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-lg);
+  max-width: 1200px;
+  margin: var(--spacing-md) auto;
+  padding: 0 var(--spacing-md);
+  align-items: start;
+}
+
+.producto-detalle__imagen-principal img {
+  width: 100%;
+  border-radius: var(--border-radius-md);
+}
+
+.producto-detalle__miniaturas {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.producto-detalle__miniatura {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: var(--border-radius-sm);
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: border-color 0.2s;
+}
+
+.producto-detalle__miniatura:hover {
+  border-color: rgb(var(--color-acento));
+}
+
+.producto-detalle__titulo {
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  margin: var(--spacing-xs) 0;
+}
+
+.producto-detalle__precio {
+  font-size: 2rem;
+  font-weight: 800;
+  color: rgb(var(--color-acento));
+  font-family: var(--font-heading-family);
+  margin-bottom: var(--spacing-md);
+}
+
+.producto-detalle__descripcion,
+.producto-detalle__juego {
+  margin-bottom: var(--spacing-md);
+  line-height: 1.7;
+}
+
+.producto-detalle__incluye,
+.producto-detalle__juego {
+  margin-bottom: var(--spacing-md);
+}
+
+.producto-detalle__incluye h2,
+.producto-detalle__juego h2 {
+  font-size: 1.125rem;
+  margin-bottom: var(--spacing-xs);
+}
+
+.producto-detalle__incluye-contenido ul {
+  padding-left: 1.25rem;
+  line-height: 2;
+}
+
+.producto-detalle__btn-compra {
+  width: 100%;
+  text-align: center;
+  padding: 1rem;
+  font-size: 1.125rem;
+  margin-bottom: var(--spacing-sm);
+}
+
+.producto-detalle__qr {
+  background: rgba(var(--color-acento), 0.1);
+  border-left: 3px solid rgb(var(--color-acento));
+  padding: var(--spacing-sm);
+  border-radius: 0 var(--border-radius-sm) var(--border-radius-sm) 0;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+/* Vinos del kit */
+.producto-detalle__vinos {
+  background-color: rgb(var(--color-fondo));
+  border-top: 2px solid rgba(var(--color-primario), 0.1);
+  padding: var(--spacing-xl) var(--spacing-md);
+  margin-top: var(--spacing-xl);
+}
+
+.producto-detalle__vinos-contenedor {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.producto-detalle__vinos h2 {
+  font-size: 2rem;
+  margin-bottom: var(--spacing-lg);
+}
+
+.producto-detalle__vinos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--spacing-md);
+}
+
+.vino-card {
+  background: rgb(var(--color-blanco));
+  border-radius: var(--border-radius-md);
+  overflow: hidden;
+  display: flex;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm);
+  align-items: flex-start;
+}
+
+.vino-card__imagen {
+  width: 80px;
+  height: 110px;
+  object-fit: cover;
+  border-radius: var(--border-radius-sm);
+  flex-shrink: 0;
+}
+
+.vino-card__nombre {
+  font-size: 1rem;
+  margin-bottom: 0.25rem;
+  color: rgb(var(--color-primario));
+}
+
+.vino-card__origen {
+  font-size: 0.8125rem;
+  color: rgba(var(--color-texto), 0.5);
+  margin-bottom: 0.5rem;
+  font-style: italic;
+}
+
+.vino-card__notas {
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+/* Sticky CTA móvil */
+.producto-detalle__compra-sticky {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .producto-detalle__contenedor {
+    grid-template-columns: 1fr;
+  }
+
+  .producto-detalle__compra {
+    display: none;
+  }
+
+  .producto-detalle__compra-sticky {
+    display: block;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: var(--spacing-sm);
+    background: rgb(var(--color-fondo));
+    border-top: 1px solid rgba(var(--color-primario), 0.15);
+    z-index: 100;
+  }
+
+  .producto-detalle__compra-sticky .btn-primario {
+    width: 100%;
+    text-align: center;
+  }
+}
+}

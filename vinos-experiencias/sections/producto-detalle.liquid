@@ -1,0 +1,154 @@
+<div class="producto-detalle">
+  <div class="producto-detalle__contenedor">
+
+    <!-- Galería de imágenes -->
+    <div class="producto-detalle__galeria">
+      {% if product.featured_image %}
+        <div class="producto-detalle__imagen-principal">
+          {{ product.featured_image | image_url: width: 700 | image_tag: loading: 'eager', alt: product.title }}
+        </div>
+      {% endif %}
+      {% if product.images.size > 1 %}
+        <div class="producto-detalle__miniaturas">
+          {% for imagen in product.images %}
+            {{ imagen | image_url: width: 150 | image_tag: class: 'producto-detalle__miniatura', alt: product.title, loading: 'lazy' }}
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+
+    <!-- Info del producto -->
+    <div class="producto-detalle__info">
+      {% assign nivel_tag = "" %}
+      {% for tag in product.tags %}
+        {% if tag contains 'nivel:' %}
+          {% assign nivel_tag = tag %}
+          {% break %}
+        {% endif %}
+      {% endfor %}
+      {% if nivel_tag != "" %}
+        <span class="badge-nivel badge-nivel--{{ nivel_tag | remove: 'nivel:' }}">
+          {{ nivel_tag | remove: 'nivel:' | capitalize }}
+        </span>
+      {% endif %}
+
+      <h1 class="producto-detalle__titulo">{{ product.title }}</h1>
+      <p class="producto-detalle__precio">{{ product.price | money }}</p>
+
+      <div class="producto-detalle__descripcion">
+        {{ product.description }}
+      </div>
+
+      {% if section.settings.que_incluye != blank %}
+      <div class="producto-detalle__incluye">
+        <h2>¿Qué incluye?</h2>
+        <div class="producto-detalle__incluye-contenido">
+          {{ section.settings.que_incluye }}
+        </div>
+      </div>
+      {% endif %}
+
+      {% if section.settings.como_se_juega != blank %}
+      <div class="producto-detalle__juego">
+        <h2>¿Cómo se juega?</h2>
+        {{ section.settings.como_se_juega }}
+      </div>
+      {% endif %}
+
+      <!-- Botón de compra (escritorio) -->
+      <div class="producto-detalle__compra" id="compra-fija">
+        {% form 'product', product %}
+          <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+          <button type="submit" class="btn-primario producto-detalle__btn-compra"
+            {% unless product.available %}disabled{% endunless %}>
+            {% if product.available %}
+              Añadir al carrito — {{ product.price | money }}
+            {% else %}
+              Agotado por ahora
+            {% endif %}
+          </button>
+        {% endform %}
+      </div>
+
+      <!-- Mención del QR -->
+      {% if section.settings.pagina_qr != blank %}
+      <div class="producto-detalle__qr">
+        <p>📱 Este kit incluye un <strong>QR con contenido digital exclusivo</strong>: vídeos de cada vino, reglas ampliadas y curiosidades. Solo accesible con el kit en mano.</p>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Los vinos -->
+  {% if section.blocks.size > 0 %}
+  <div class="producto-detalle__vinos">
+    <div class="producto-detalle__vinos-contenedor">
+      <h2>Los vinos del kit</h2>
+      <div class="producto-detalle__vinos-grid">
+        {% for block in section.blocks %}
+          <div class="vino-card" {{ block.shopify_attributes }}>
+            {% if block.settings.imagen != blank %}
+              {{ block.settings.imagen | image_url: width: 200 | image_tag: class: 'vino-card__imagen', alt: block.settings.nombre, loading: 'lazy' }}
+            {% endif %}
+            <div class="vino-card__info">
+              <h3 class="vino-card__nombre">{{ block.settings.nombre }}</h3>
+              <p class="vino-card__origen">{{ block.settings.origen }}</p>
+              <p class="vino-card__notas">{{ block.settings.notas }}</p>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+  {% endif %}
+</div>
+
+<!-- Botón sticky en móvil -->
+<div class="producto-detalle__compra-sticky">
+  {% form 'product', product %}
+    <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+    <button type="submit" class="btn-primario"
+      {% unless product.available %}disabled{% endunless %}>
+      {% if product.available %}Añadir al carrito — {{ product.price | money }}{% else %}Agotado{% endif %}
+    </button>
+  {% endform %}
+</div>
+
+{% schema %}
+{
+  "name": "Producto detalle",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "richtext",
+      "id": "que_incluye",
+      "label": "¿Qué incluye?",
+      "default": "<ul><li>2 botellas de vino seleccionado</li><li>Tarjetas de cata</li><li>Fichas de retos por niveles</li><li>QR con contenido digital</li></ul>"
+    },
+    {
+      "type": "richtext",
+      "id": "como_se_juega",
+      "label": "¿Cómo se juega?",
+      "default": "<p>Cada cata tiene 3 rondas. En cada ronda catáis el vino siguiendo la guía y luego completáis los retos del nivel elegido. Al final, quien más puntos tenga... pone el siguiente kit.</p>"
+    },
+    {
+      "type": "page",
+      "id": "pagina_qr",
+      "label": "Página de contenido QR (opcional)"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "vino",
+      "name": "Vino",
+      "settings": [
+        { "type": "image_picker", "id": "imagen", "label": "Imagen de la botella" },
+        { "type": "text", "id": "nombre", "label": "Nombre del vino", "default": "Nombre del vino" },
+        { "type": "text", "id": "origen", "label": "Origen", "default": "Ribera del Duero, España" },
+        { "type": "textarea", "id": "notas", "label": "Notas de cata (sin tecnicismos)", "default": "Tinto con sabor a frutos rojos, un poco especiado y largo en boca. Muy fácil de disfrutar." }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Producto detalle" }]
+}
+{% endschema %}
