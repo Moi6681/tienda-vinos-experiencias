@@ -1,0 +1,18 @@
+{
+  "sections": {
+    "hero-principal": { "type": "hero-principal", "settings": {} },
+    "como-funciona": { "type": "como-funciona", "settings": {} },
+    "kits-destacados": { "type": "kits-destacados", "settings": {} },
+    "el-juego": { "type": "el-juego", "settings": {} },
+    "para-quien": { "type": "para-quien", "settings": {} },
+    "testimonios": { "type": "testimonios", "settings": {} }
+  },
+  "order": [
+    "hero-principal",
+    "como-funciona",
+    "kits-destacados",
+    "el-juego",
+    "para-quien",
+    "testimonios"
+  ]
+}

@@ -1,0 +1,27 @@
+{% comment %}
+  Renderizar: {% render 'tarjeta-producto', producto: product %}
+{% endcomment %}
+<article class="tarjeta-producto">
+  <a href="{{ producto.url }}" class="tarjeta-producto__link">
+    {% if producto.featured_image %}
+      {{ producto.featured_image | image_url: width: 400 | image_tag: class: 'tarjeta-producto__imagen', alt: producto.title, loading: 'lazy' }}
+    {% endif %}
+    <div class="tarjeta-producto__cuerpo">
+      {% assign nivel_tag = "" %}
+      {% for tag in producto.tags %}
+        {% if tag contains 'nivel:' %}
+          {% assign nivel_tag = tag %}
+          {% break %}
+        {% endif %}
+      {% endfor %}
+      {% if nivel_tag != "" %}
+        <span class="badge-nivel badge-nivel--{{ nivel_tag | remove: 'nivel:' }}">
+          {{ nivel_tag | remove: 'nivel:' | capitalize }}
+        </span>
+      {% endif %}
+      <h3 class="tarjeta-producto__nombre">{{ producto.title }}</h3>
+      <p class="tarjeta-producto__precio">{{ producto.price | money }}</p>
+      <span class="btn-primario tarjeta-producto__btn">Ver kit</span>
+    </div>
+  </a>
+</article>

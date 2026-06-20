@@ -1,0 +1,9 @@
+{
+  "sections": {
+    "qr-contenido": {
+      "type": "qr-contenido",
+      "settings": {}
+    }
+  },
+  "order": ["qr-contenido"]
+}

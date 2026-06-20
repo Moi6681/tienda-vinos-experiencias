@@ -1,0 +1,56 @@
+<section class="hero-principal" id="hero">
+  <div class="hero-principal__contenido">
+    <h1 class="hero-principal__titulo">{{ section.settings.titulo }}</h1>
+    <p class="hero-principal__subtitulo">{{ section.settings.subtitulo }}</p>
+    <a href="{{ section.settings.url_cta }}" class="btn-primario hero-principal__cta">
+      {{ section.settings.texto_cta }}
+    </a>
+  </div>
+  {% if section.settings.imagen_kit != blank %}
+  <div class="hero-principal__imagen">
+    {{ section.settings.imagen_kit | image_url: width: 600 | image_tag: loading: 'eager', alt: 'Kit de cata de vino' }}
+  </div>
+  {% endif %}
+</section>
+
+{% schema %}
+{
+  "name": "Hero Principal",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "titulo",
+      "label": "Título",
+      "default": "Cata vinos. Ríete. Aprende. Repite."
+    },
+    {
+      "type": "textarea",
+      "id": "subtitulo",
+      "label": "Subtítulo",
+      "default": "Kits de cata con vinos seleccionados y juegos para disfrutar con tus amigos. Sin rollos, sin snobismo."
+    },
+    {
+      "type": "text",
+      "id": "texto_cta",
+      "label": "Texto del botón",
+      "default": "Ver kits"
+    },
+    {
+      "type": "url",
+      "id": "url_cta",
+      "label": "URL del botón"
+    },
+    {
+      "type": "image_picker",
+      "id": "imagen_kit",
+      "label": "Imagen del kit"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero Principal"
+    }
+  ]
+}
+{% endschema %}

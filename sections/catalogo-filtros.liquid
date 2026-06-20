@@ -1,0 +1,85 @@
+<section class="catalogo">
+  <div class="catalogo__contenedor">
+    <div class="catalogo__cabecera">
+      <h1 class="catalogo__titulo">{{ collection.title }}</h1>
+      <p class="catalogo__desc">{{ collection.description }}</p>
+    </div>
+
+    <div class="catalogo__layout">
+      <aside class="catalogo__filtros">
+        <h2 class="catalogo__filtros-titulo">Filtrar por</h2>
+
+        <div class="catalogo__filtro-grupo">
+          <h3 class="catalogo__filtro-label">Nivel</h3>
+          {% assign niveles = 'principiante,intermedio,experto' | split: ',' %}
+          {% for nivel in niveles %}
+            {% assign nivel_tag = 'nivel:' | append: nivel %}
+            <label class="catalogo__filtro-opcion">
+              <input type="checkbox" class="filtro-check" data-filtro="{{ nivel_tag }}"
+                {% if current_tags contains nivel_tag %}checked{% endif %}>
+              <span class="badge-nivel badge-nivel--{{ nivel }}">{{ nivel | capitalize }}</span>
+            </label>
+          {% endfor %}
+        </div>
+
+        <div class="catalogo__filtro-grupo">
+          <h3 class="catalogo__filtro-label">Temática</h3>
+          {% assign tematicas = 'region,uva,maridaje' | split: ',' %}
+          {% assign nombres = 'Por región,Por uva,Por maridaje' | split: ',' %}
+          {% for tematica in tematicas %}
+            {% assign tematica_tag = 'tematica:' | append: tematica %}
+            <label class="catalogo__filtro-opcion">
+              <input type="checkbox" class="filtro-check" data-filtro="{{ tematica_tag }}"
+                {% if current_tags contains tematica_tag %}checked{% endif %}>
+              {{ nombres[forloop.index0] }}
+            </label>
+          {% endfor %}
+        </div>
+      </aside>
+
+      <div class="catalogo__productos">
+        {% paginate collection.products by 12 %}
+          {% if collection.products.size > 0 %}
+            <div class="catalogo__grid" id="productos-grid">
+              {% for producto in collection.products %}
+                {% render 'tarjeta-producto', producto: producto %}
+              {% endfor %}
+            </div>
+            {% if paginate.pages > 1 %}
+              <div class="catalogo__paginacion">
+                {{ paginate | default_pagination }}
+              </div>
+            {% endif %}
+          {% else %}
+            <p class="catalogo__vacio">No hay kits con estos filtros. ¡Prueba otra combinación!</p>
+          {% endif %}
+        {% endpaginate %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll('.filtro-check').forEach(function(checkbox) {
+    checkbox.addEventListener('change', function() {
+      var tags = [];
+      document.querySelectorAll('.filtro-check:checked').forEach(function(c) {
+        tags.push(c.dataset.filtro);
+      });
+      if (tags.length === 0) {
+        window.location.href = '/collections/todos';
+      } else {
+        window.location.href = '/collections/todos/' + tags.join('+');
+      }
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Catálogo con filtros",
+  "tag": "section",
+  "settings": [],
+  "presets": [{ "name": "Catálogo con filtros" }]
+}
+{% endschema %}

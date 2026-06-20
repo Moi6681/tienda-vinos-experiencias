@@ -1,0 +1,9 @@
+{
+  "sections": {
+    "producto-detalle": {
+      "type": "producto-detalle",
+      "settings": {}
+    }
+  },
+  "order": ["producto-detalle"]
+}

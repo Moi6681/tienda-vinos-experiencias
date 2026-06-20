@@ -1,0 +1,9 @@
+{
+  "sections": {
+    "catalogo-filtros": {
+      "type": "catalogo-filtros",
+      "settings": {}
+    }
+  },
+  "order": ["catalogo-filtros"]
+}

@@ -1,0 +1,43 @@
+<section class="testimonios">
+  <div class="testimonios__contenedor">
+    <h2 class="testimonios__titulo">{{ section.settings.titulo }}</h2>
+    <div class="testimonios__grid">
+      {% for block in section.blocks %}
+        <blockquote class="testimonios__item" {{ block.shopify_attributes }}>
+          <p class="testimonios__texto">"{{ block.settings.texto }}"</p>
+          <footer class="testimonios__autor">— {{ block.settings.autor }}</footer>
+        </blockquote>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Testimonios",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "titulo", "label": "Título", "default": "Lo que dicen quienes ya lo probaron" }
+  ],
+  "blocks": [
+    {
+      "type": "testimonio",
+      "name": "Testimonio",
+      "settings": [
+        { "type": "textarea", "id": "texto", "label": "Testimonio", "default": "Una noche increíble. Aprendimos un montón y nos reímos mucho más." },
+        { "type": "text", "id": "autor", "label": "Autor", "default": "Laura y sus amigos, Madrid" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Testimonios",
+      "blocks": [
+        { "type": "testimonio", "settings": { "texto": "Una noche increíble. Aprendimos un montón y nos reímos mucho más.", "autor": "Laura y sus amigos, Madrid" }},
+        { "type": "testimonio", "settings": { "texto": "El regalo perfecto para mi pareja. Lo repetiremos seguro.", "autor": "Carlos, Barcelona" }},
+        { "type": "testimonio", "settings": { "texto": "Llevaba años queriendo aprender de vino. Esto lo hace divertido de verdad.", "autor": "Marta, Sevilla" }}
+      ]
+    }
+  ]
+}
+{% endschema %}

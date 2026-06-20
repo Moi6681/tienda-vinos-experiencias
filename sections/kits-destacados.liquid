@@ -1,0 +1,64 @@
+<section class="kits-destacados">
+  <div class="kits-destacados__contenedor">
+    <h2 class="kits-destacados__titulo">{{ section.settings.titulo }}</h2>
+    <p class="kits-destacados__subtitulo">{{ section.settings.subtitulo }}</p>
+    <div class="kits-destacados__grid">
+      {% assign coleccion = collections[section.settings.coleccion] %}
+      {% if coleccion != blank %}
+        {% for producto in coleccion.products limit: section.settings.limite %}
+          {% render 'tarjeta-producto', producto: producto %}
+        {% endfor %}
+      {% else %}
+        {% for i in (1..4) %}
+          <div class="tarjeta-producto tarjeta-producto--placeholder">
+            {{ 'product-' | append: i | placeholder_svg_tag: 'tarjeta-producto__imagen' }}
+            <div class="tarjeta-producto__cuerpo">
+              <span class="badge-nivel badge-nivel--principiante">Principiante</span>
+              <h3 class="tarjeta-producto__nombre">Kit de ejemplo {{ i }}</h3>
+              <p class="tarjeta-producto__precio">19,99 €</p>
+              <span class="btn-primario tarjeta-producto__btn">Ver kit</span>
+            </div>
+          </div>
+        {% endfor %}
+      {% endif %}
+    </div>
+    <div class="kits-destacados__ver-todos">
+      <a href="/collections/todos" class="btn-secundario">Ver todos los kits</a>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Kits destacados",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "titulo",
+      "label": "Título",
+      "default": "Nuestros kits"
+    },
+    {
+      "type": "text",
+      "id": "subtitulo",
+      "label": "Subtítulo",
+      "default": "Elige el tuyo y empieza a disfrutar"
+    },
+    {
+      "type": "collection",
+      "id": "coleccion",
+      "label": "Colección a mostrar"
+    },
+    {
+      "type": "range",
+      "id": "limite",
+      "label": "Número de productos",
+      "min": 2,
+      "max": 8,
+      "default": 4
+    }
+  ],
+  "presets": [{ "name": "Kits destacados" }]
+}
+{% endschema %}
