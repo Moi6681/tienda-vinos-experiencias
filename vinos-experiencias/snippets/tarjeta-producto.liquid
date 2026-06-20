@@ -14,9 +14,21 @@
           {% break %}
         {% endif %}
       {% endfor %}
+      {% assign tematica_tag = "" %}
+      {% for tag in producto.tags %}
+        {% if tag contains 'tematica:' %}
+          {% assign tematica_tag = tag %}
+          {% break %}
+        {% endif %}
+      {% endfor %}
       {% if nivel_tag != "" %}
         <span class="badge-nivel badge-nivel--{{ nivel_tag | remove: 'nivel:' }}">
           {{ nivel_tag | remove: 'nivel:' | capitalize }}
+        </span>
+      {% endif %}
+      {% if tematica_tag != "" %}
+        <span class="badge-tematica">
+          {{ tematica_tag | remove: 'tematica:' | replace: 'region', 'Región' | replace: 'uva', 'Por uva' | replace: 'maridaje', 'Maridaje' | capitalize }}
         </span>
       {% endif %}
       <h3 class="tarjeta-producto__nombre">{{ producto.title }}</h3>

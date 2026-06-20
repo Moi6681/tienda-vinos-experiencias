@@ -4598,3 +4598,18 @@ details-disclosure > details {
   width: auto;
   border-radius: var(--border-radius-sm);
 }
+
+/* Badge temática */
+.badge-tematica {
+  display: inline-block;
+  padding: 0.2rem 0.625rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  font-family: var(--font-heading-family);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background-color: rgba(var(--color-primario), 0.1);
+  color: rgb(var(--color-primario));
+  margin-left: 0.25rem;
+}

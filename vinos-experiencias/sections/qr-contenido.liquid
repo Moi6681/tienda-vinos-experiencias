@@ -61,6 +61,7 @@
   {% endif %}
 
   <!-- Extras -->
+  {% if section.settings.maridaje != blank or section.settings.musica != blank or section.settings.curiosidad != blank %}
   <section class="qr-contenido__extras">
     <div class="qr-contenido__seccion-inner">
       <h2 class="qr-contenido__seccion-titulo">Para completar la noche</h2>
@@ -89,6 +90,7 @@
       </div>
     </div>
   </section>
+  {% endif %}
 
   <!-- Siguiente kit CTA -->
   <section class="qr-contenido__cta-siguiente">
