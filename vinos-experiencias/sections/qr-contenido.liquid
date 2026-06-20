@@ -1,0 +1,124 @@
+<div class="qr-contenido">
+
+  <!-- Bienvenida -->
+  <section class="qr-contenido__bienvenida">
+    <div class="qr-contenido__bienvenida-inner">
+      <div class="qr-contenido__logo">🍷</div>
+      <h1 class="qr-contenido__titulo">{{ section.settings.titulo_kit }}</h1>
+      <p class="qr-contenido__intro">{{ section.settings.intro }}</p>
+    </div>
+  </section>
+
+  <!-- Los vinos -->
+  {% if section.blocks.size > 0 %}
+  <section class="qr-contenido__vinos">
+    <div class="qr-contenido__seccion-inner">
+      <h2 class="qr-contenido__seccion-titulo">Los vinos de esta noche</h2>
+      <div class="qr-contenido__vinos-lista">
+        {% for block in section.blocks %}
+          {% if block.type == 'vino' %}
+          <div class="qr-vino" {{ block.shopify_attributes }}>
+            <div class="qr-vino__header">
+              <h3 class="qr-vino__nombre">{{ block.settings.nombre }}</h3>
+              <span class="qr-vino__origen">{{ block.settings.origen }}</span>
+            </div>
+            {% if block.settings.video_url != blank %}
+              <div class="qr-vino__video">
+                <iframe src="{{ block.settings.video_url }}" frameborder="0" allowfullscreen loading="lazy"></iframe>
+              </div>
+            {% endif %}
+            <div class="qr-vino__historia">
+              <h4>Su historia</h4>
+              <p>{{ block.settings.historia }}</p>
+            </div>
+            <div class="qr-vino__notas">
+              <h4>Lo que vas a notar</h4>
+              <p>{{ block.settings.notas }}</p>
+            </div>
+          </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+  {% endif %}
+
+  <!-- Reglas ampliadas -->
+  {% if section.settings.reglas != blank %}
+  <section class="qr-contenido__reglas">
+    <div class="qr-contenido__seccion-inner">
+      <h2 class="qr-contenido__seccion-titulo">Las reglas (versión completa)</h2>
+      <div class="qr-contenido__reglas-texto">
+        {{ section.settings.reglas }}
+      </div>
+    </div>
+  </section>
+  {% endif %}
+
+  <!-- Extras -->
+  <section class="qr-contenido__extras">
+    <div class="qr-contenido__seccion-inner">
+      <h2 class="qr-contenido__seccion-titulo">Para completar la noche</h2>
+      <div class="qr-contenido__extras-grid">
+        {% if section.settings.maridaje != blank %}
+        <div class="qr-extra-card">
+          <div class="qr-extra-card__emoji">🍕</div>
+          <h3>Maridajes sugeridos</h3>
+          <p>{{ section.settings.maridaje }}</p>
+        </div>
+        {% endif %}
+        {% if section.settings.musica != blank %}
+        <div class="qr-extra-card">
+          <div class="qr-extra-card__emoji">🎵</div>
+          <h3>Música para la noche</h3>
+          <p>{{ section.settings.musica }}</p>
+        </div>
+        {% endif %}
+        {% if section.settings.curiosidad != blank %}
+        <div class="qr-extra-card">
+          <div class="qr-extra-card__emoji">🧠</div>
+          <h3>¿Sabías que...?</h3>
+          <p>{{ section.settings.curiosidad }}</p>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+
+  <!-- Siguiente kit CTA -->
+  <section class="qr-contenido__cta-siguiente">
+    <h2>¿Quieres más?</h2>
+    <p>Hay más kits esperándote. Sube de nivel o prueba una temática diferente.</p>
+    <a href="/collections/todos" class="btn-primario">Ver todos los kits</a>
+  </section>
+
+</div>
+
+{% schema %}
+{
+  "name": "Contenido QR",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "titulo_kit", "label": "Nombre del kit", "default": "Kit Vinos Blancos — Principiante" },
+    { "type": "textarea", "id": "intro", "label": "Introducción", "default": "¡Bienvenidos a vuestra cata! Esta noche vais a descubrir tres vinos blancos increíbles. Nada de rollos técnicos — solo disfrutar, aprender y competir." },
+    { "type": "richtext", "id": "reglas", "label": "Reglas ampliadas" },
+    { "type": "textarea", "id": "maridaje", "label": "Maridajes sugeridos", "default": "Tabla de quesos, jamón ibérico, salmón ahumado o unas aceitunas y listo." },
+    { "type": "textarea", "id": "musica", "label": "Música recomendada", "default": "Busca en Spotify 'Jazz para cenas' o 'Indie folk español'. Ambiente asegurado." },
+    { "type": "textarea", "id": "curiosidad", "label": "Curiosidad", "default": "El vino blanco no existe como variedad — es el resultado de fermentar sin pieles. Por eso puede hacerse con uvas tintas también." }
+  ],
+  "blocks": [
+    {
+      "type": "vino",
+      "name": "Vino",
+      "settings": [
+        { "type": "text", "id": "nombre", "label": "Nombre del vino", "default": "Albariño Mar de Frades" },
+        { "type": "text", "id": "origen", "label": "Origen", "default": "Rías Baixas, Galicia" },
+        { "type": "url", "id": "video_url", "label": "URL del vídeo (YouTube embed o similar)" },
+        { "type": "textarea", "id": "historia", "label": "Historia del vino", "default": "Viene de la costa de Galicia, donde el océano Atlántico le da ese toque salino tan especial. La bodega lleva décadas mimando esta uva gallega por excelencia." },
+        { "type": "textarea", "id": "notas", "label": "Lo que vas a notar", "default": "Olor a melocotón y flores blancas. En boca fresco, con ese punto salado al final. Muy fácil de beber." }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Contenido QR" }]
+}
+{% endschema %}

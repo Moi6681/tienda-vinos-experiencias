@@ -4391,3 +4391,190 @@ details-disclosure > details {
     text-align: center;
   }
 }
+
+/* ===== CONTENIDO QR ===== */
+.qr-contenido__bienvenida {
+  background: linear-gradient(135deg, rgb(var(--color-primario)), #5a1f30);
+  padding: var(--spacing-xl) var(--spacing-md);
+  text-align: center;
+  color: rgb(var(--color-fondo));
+}
+
+.qr-contenido__bienvenida-inner {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.qr-contenido__logo {
+  font-size: 4rem;
+  margin-bottom: var(--spacing-sm);
+}
+
+.qr-contenido__titulo {
+  color: rgb(var(--color-fondo));
+  font-size: clamp(1.75rem, 5vw, 3rem);
+  margin-bottom: var(--spacing-sm);
+}
+
+.qr-contenido__intro {
+  color: rgba(var(--color-fondo), 0.85);
+  font-size: 1.125rem;
+  line-height: 1.7;
+}
+
+.qr-contenido__seccion-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: var(--spacing-xl) var(--spacing-md);
+}
+
+.qr-contenido__seccion-titulo {
+  font-size: clamp(1.375rem, 3vw, 2rem);
+  margin-bottom: var(--spacing-lg);
+  border-bottom: 3px solid rgb(var(--color-acento));
+  padding-bottom: var(--spacing-sm);
+}
+
+/* Fichas de vino */
+.qr-contenido__vinos {
+  background-color: rgb(var(--color-fondo));
+}
+
+.qr-contenido__vinos-lista {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+.qr-vino {
+  background: rgb(var(--color-blanco));
+  border-radius: var(--border-radius-md);
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(var(--color-texto), 0.07);
+}
+
+.qr-vino__header {
+  background-color: rgb(var(--color-primario));
+  padding: var(--spacing-sm) var(--spacing-md);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.qr-vino__nombre {
+  color: rgb(var(--color-fondo));
+  font-size: 1.25rem;
+  margin: 0;
+}
+
+.qr-vino__origen {
+  color: rgba(var(--color-fondo), 0.7);
+  font-size: 0.875rem;
+  font-style: italic;
+}
+
+.qr-vino__video {
+  position: relative;
+  padding-bottom: 56.25%;
+  height: 0;
+  overflow: hidden;
+}
+
+.qr-vino__video iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.qr-vino__historia,
+.qr-vino__notas {
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-bottom: 1px solid rgba(var(--color-texto), 0.08);
+}
+
+.qr-vino__historia h4,
+.qr-vino__notas h4 {
+  font-size: 0.8125rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgb(var(--color-acento));
+  margin-bottom: 0.5rem;
+}
+
+.qr-vino__historia p,
+.qr-vino__notas p {
+  line-height: 1.7;
+  font-size: 0.9375rem;
+}
+
+/* Reglas */
+.qr-contenido__reglas {
+  background-color: rgba(var(--color-primario), 0.04);
+}
+
+.qr-contenido__reglas-texto {
+  line-height: 1.8;
+}
+
+/* Extras */
+.qr-contenido__extras {
+  background-color: rgb(var(--color-fondo));
+}
+
+.qr-contenido__extras-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--spacing-md);
+}
+
+.qr-extra-card {
+  background: rgb(var(--color-blanco));
+  border-radius: var(--border-radius-md);
+  padding: var(--spacing-md);
+  text-align: center;
+}
+
+.qr-extra-card__emoji {
+  font-size: 2.5rem;
+  margin-bottom: var(--spacing-xs);
+}
+
+.qr-extra-card h3 {
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+  color: rgb(var(--color-primario));
+}
+
+.qr-extra-card p {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: rgba(var(--color-texto), 0.75);
+}
+
+/* CTA final */
+.qr-contenido__cta-siguiente {
+  background-color: rgb(var(--color-acento));
+  padding: var(--spacing-xl) var(--spacing-md);
+  text-align: center;
+}
+
+.qr-contenido__cta-siguiente h2 {
+  color: rgb(var(--color-blanco));
+  font-size: 2rem;
+  margin-bottom: var(--spacing-xs);
+}
+
+.qr-contenido__cta-siguiente p {
+  color: rgba(var(--color-blanco), 0.85);
+  margin-bottom: var(--spacing-md);
+  font-size: 1.0625rem;
+}
+
+.qr-contenido__cta-siguiente .btn-primario {
+  background-color: rgb(var(--color-blanco));
+  color: rgb(var(--color-acento));
+}
