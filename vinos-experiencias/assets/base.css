@@ -1,3 +1,88 @@
+:root {
+  /* Paleta de color */
+  --color-primario: 123, 45, 66;       /* #7B2D42 Borgoña */
+  --color-fondo: 245, 239, 224;        /* #F5EFE0 Crema */
+  --color-acento: 143, 179, 57;        /* #8FB339 Oliva */
+  --color-texto: 44, 44, 44;           /* #2C2C2C Carbón */
+  --color-blanco: 255, 255, 255;
+
+  /* Aliases para Dawn (Dawn usa estas variables internamente) */
+  --color-background: var(--color-fondo);
+  --color-foreground: var(--color-texto);
+  --color-button: var(--color-acento);
+  --color-button-text: var(--color-blanco);
+  --color-secondary-button: var(--color-primario);
+
+  /* Tipografía */
+  --font-heading-family: 'Nunito', sans-serif;
+  --font-heading-weight: 700;
+  --font-body-family: 'Inter', sans-serif;
+  --font-body-weight: 400;
+
+  /* Espaciado base */
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 1rem;
+  --spacing-md: 2rem;
+  --spacing-lg: 4rem;
+  --spacing-xl: 6rem;
+
+  /* Radio de borde */
+  --border-radius-sm: 8px;
+  --border-radius-md: 16px;
+  --border-radius-lg: 24px;
+}
+
+body {
+  background-color: rgb(var(--color-fondo));
+  color: rgb(var(--color-texto));
+  font-family: var(--font-body-family);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading-family);
+  font-weight: var(--font-heading-weight);
+  color: rgb(var(--color-primario));
+}
+
+.btn-primario {
+  background-color: rgb(var(--color-acento));
+  color: rgb(var(--color-blanco));
+  padding: 0.875rem 2rem;
+  border-radius: var(--border-radius-sm);
+  font-family: var(--font-heading-family);
+  font-weight: 700;
+  font-size: 1rem;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  transition: opacity 0.2s ease;
+}
+
+.btn-primario:hover {
+  opacity: 0.9;
+}
+
+.btn-secundario {
+  background-color: transparent;
+  color: rgb(var(--color-primario));
+  padding: 0.875rem 2rem;
+  border-radius: var(--border-radius-sm);
+  font-family: var(--font-heading-family);
+  font-weight: 700;
+  font-size: 1rem;
+  border: 2px solid rgb(var(--color-primario));
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  transition: all 0.2s ease;
+}
+
+.btn-secundario:hover {
+  background-color: rgb(var(--color-primario));
+  color: rgb(var(--color-blanco));
+}
+
 product-component,
 collection-component {
   display: block;
