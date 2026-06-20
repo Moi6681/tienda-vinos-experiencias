@@ -3862,3 +3862,251 @@ details-disclosure > details {
     grid-template-columns: 1fr;
   }
 }
+
+/* ===== TARJETA PRODUCTO ===== */
+.tarjeta-producto {
+  background: rgb(var(--color-blanco));
+  border-radius: var(--border-radius-md);
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(var(--color-texto), 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tarjeta-producto:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(var(--color-texto), 0.15);
+}
+
+.tarjeta-producto__link {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+.tarjeta-producto__imagen {
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+}
+
+.tarjeta-producto__cuerpo {
+  padding: var(--spacing-sm);
+}
+
+.tarjeta-producto__nombre {
+  font-size: 1.125rem;
+  color: rgb(var(--color-primario));
+  margin: var(--spacing-xs) 0;
+}
+
+.tarjeta-producto__precio {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: rgb(var(--color-acento));
+  margin-bottom: var(--spacing-sm);
+}
+
+.tarjeta-producto__btn {
+  width: 100%;
+  text-align: center;
+  font-size: 0.875rem;
+  padding: 0.625rem 1rem;
+}
+
+/* Badges de nivel */
+.badge-nivel {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-family: var(--font-heading-family);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.badge-nivel--principiante {
+  background-color: #E8F5E9;
+  color: #2E7D32;
+}
+
+.badge-nivel--intermedio {
+  background-color: #FFF3E0;
+  color: #E65100;
+}
+
+.badge-nivel--experto {
+  background-color: #F3E5F5;
+  color: #6A1B9A;
+}
+
+/* ===== KITS DESTACADOS ===== */
+.kits-destacados {
+  padding: var(--spacing-xl) var(--spacing-md);
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.kits-destacados__titulo {
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  margin-bottom: var(--spacing-xs);
+}
+
+.kits-destacados__subtitulo {
+  color: rgba(var(--color-texto), 0.7);
+  margin-bottom: var(--spacing-lg);
+}
+
+.kits-destacados__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--spacing-md);
+  text-align: left;
+}
+
+.kits-destacados__ver-todos {
+  margin-top: var(--spacing-lg);
+}
+
+/* ===== EL JUEGO ===== */
+.el-juego {
+  background-color: rgb(var(--color-fondo));
+  padding: var(--spacing-xl) var(--spacing-md);
+  border-top: 2px solid rgba(var(--color-primario), 0.1);
+  border-bottom: 2px solid rgba(var(--color-primario), 0.1);
+}
+
+.el-juego__contenedor {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.el-juego__contenedor h2 {
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  margin-bottom: var(--spacing-sm);
+}
+
+.el-juego__contenedor p {
+  margin-bottom: var(--spacing-md);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+
+.el-juego__niveles {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.el-juego__nivel {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  background: rgb(var(--color-blanco));
+  padding: var(--spacing-sm);
+  border-radius: var(--border-radius-sm);
+}
+
+.el-juego__nivel p {
+  margin: 0;
+  font-size: 0.9375rem;
+}
+
+/* ===== PARA QUIÉN ===== */
+.para-quien {
+  padding: var(--spacing-xl) var(--spacing-md);
+  background-color: rgb(var(--color-fondo));
+}
+
+.para-quien__contenedor {
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.para-quien__titulo {
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  margin-bottom: var(--spacing-lg);
+}
+
+.para-quien__bloques {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-md);
+  text-align: left;
+}
+
+.para-quien__bloque {
+  background: rgb(var(--color-blanco));
+  padding: var(--spacing-md);
+  border-radius: var(--border-radius-md);
+  border-left: 4px solid rgb(var(--color-acento));
+}
+
+.para-quien__emoji {
+  font-size: 2.5rem;
+  margin-bottom: var(--spacing-sm);
+}
+
+.para-quien__bloque h3 {
+  font-size: 1.375rem;
+  margin-bottom: var(--spacing-xs);
+}
+
+.para-quien__bloque p {
+  color: rgba(var(--color-texto), 0.75);
+  margin-bottom: var(--spacing-md);
+  line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+  .para-quien__bloques {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===== TESTIMONIOS ===== */
+.testimonios {
+  background-color: rgb(var(--color-primario));
+  padding: var(--spacing-xl) var(--spacing-md);
+  text-align: center;
+}
+
+.testimonios__contenedor {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.testimonios__titulo {
+  color: rgb(var(--color-fondo));
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  margin-bottom: var(--spacing-lg);
+}
+
+.testimonios__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--spacing-md);
+}
+
+.testimonios__item {
+  background: rgba(var(--color-fondo), 0.1);
+  border-radius: var(--border-radius-md);
+  padding: var(--spacing-md);
+  margin: 0;
+  text-align: left;
+}
+
+.testimonios__texto {
+  color: rgb(var(--color-fondo));
+  font-size: 1rem;
+  line-height: 1.7;
+  margin-bottom: var(--spacing-sm);
+  font-style: italic;
+}
+
+.testimonios__autor {
+  color: rgba(var(--color-fondo), 0.6);
+  font-size: 0.875rem;
+}

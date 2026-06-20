@@ -1,0 +1,47 @@
+<section class="para-quien">
+  <div class="para-quien__contenedor">
+    <h2 class="para-quien__titulo">{{ section.settings.titulo }}</h2>
+    <div class="para-quien__bloques">
+      {% for block in section.blocks %}
+        <div class="para-quien__bloque" {{ block.shopify_attributes }}>
+          <div class="para-quien__emoji">{{ block.settings.emoji }}</div>
+          <h3>{{ block.settings.titulo }}</h3>
+          <p>{{ block.settings.descripcion }}</p>
+          <a href="{{ block.settings.url_cta }}" class="btn-primario">{{ block.settings.texto_cta }}</a>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Para quién",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "titulo", "label": "Título", "default": "¿Para quién es?" }
+  ],
+  "blocks": [
+    {
+      "type": "bloque",
+      "name": "Bloque",
+      "settings": [
+        { "type": "text", "id": "emoji", "label": "Emoji", "default": "🥂" },
+        { "type": "text", "id": "titulo", "label": "Título", "default": "Para una noche con amigos" },
+        { "type": "textarea", "id": "descripcion", "label": "Descripción", "default": "Un plan diferente. Abres el kit, repartes las copas y empieza la diversión. El vino es la excusa perfecta." },
+        { "type": "text", "id": "texto_cta", "label": "Texto botón", "default": "Quiero disfrutar" },
+        { "type": "url", "id": "url_cta", "label": "URL botón" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Para quién",
+      "blocks": [
+        { "type": "bloque", "settings": { "emoji": "🥂", "titulo": "Para una noche con amigos", "descripcion": "Un plan diferente. Abres el kit, repartes las copas y empieza la diversión. El vino es la excusa perfecta.", "texto_cta": "Quiero disfrutar" }},
+        { "type": "bloque", "settings": { "emoji": "🍇", "titulo": "Para el que quiere aprender de verdad", "descripcion": "Descubre regiones, variedades y aromas. Con retos que te hacen pensar. Sin aburrirte, prometido.", "texto_cta": "Quiero aprender" }}
+      ]
+    }
+  ]
+}
+{% endschema %}

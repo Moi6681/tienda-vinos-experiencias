@@ -1,0 +1,58 @@
+<section class="el-juego">
+  <div class="el-juego__contenedor">
+    <div class="el-juego__texto">
+      <h2>{{ section.settings.titulo }}</h2>
+      <p>{{ section.settings.descripcion }}</p>
+      <div class="el-juego__niveles">
+        {% for block in section.blocks %}
+          <div class="el-juego__nivel" {{ block.shopify_attributes }}>
+            <span class="badge-nivel badge-nivel--{{ block.settings.clase }}">{{ block.settings.nombre }}</span>
+            <p>{{ block.settings.descripcion }}</p>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "El Juego",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "titulo",
+      "label": "Título",
+      "default": "Cata, compite y aprende"
+    },
+    {
+      "type": "textarea",
+      "id": "descripcion",
+      "label": "Descripción",
+      "default": "Cada kit incluye una guía de cata y retos para competir con tus amigos. Con tres niveles de dificultad para que nadie se quede atrás... ni se aburra."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "nivel",
+      "name": "Nivel",
+      "settings": [
+        { "type": "text", "id": "nombre", "label": "Nombre del nivel", "default": "Principiante" },
+        { "type": "text", "id": "clase", "label": "Clase CSS", "default": "principiante" },
+        { "type": "textarea", "id": "descripcion", "label": "Descripción", "default": "Perfectos si estás empezando. Aprendes sin darte cuenta." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "El Juego",
+      "blocks": [
+        { "type": "nivel", "settings": { "nombre": "Principiante", "clase": "principiante", "descripcion": "Perfectos si estás empezando. Aprendes sin darte cuenta." }},
+        { "type": "nivel", "settings": { "nombre": "Intermedio", "clase": "intermedio", "descripcion": "Ya sabes algo. Ahora ponlo a prueba y aprende más." }},
+        { "type": "nivel", "settings": { "nombre": "Experto", "clase": "experto", "descripcion": "Para los que de verdad quieren profundizar. Retos serios." }}
+      ]
+    }
+  ]
+}
+{% endschema %}
