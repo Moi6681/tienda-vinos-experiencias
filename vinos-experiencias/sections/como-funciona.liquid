@@ -1,0 +1,59 @@
+<section class="como-funciona" id="como-funciona">
+  <div class="como-funciona__contenedor">
+    <h2 class="como-funciona__titulo">{{ section.settings.titulo }}</h2>
+    <div class="como-funciona__pasos">
+      {% for block in section.blocks %}
+        <div class="como-funciona__paso" {{ block.shopify_attributes }}>
+          <div class="como-funciona__numero">{{ forloop.index }}</div>
+          <h3 class="como-funciona__paso-titulo">{{ block.settings.titulo }}</h3>
+          <p class="como-funciona__paso-desc">{{ block.settings.descripcion }}</p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Cómo funciona",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "titulo",
+      "label": "Título de la sección",
+      "default": "¿Cómo funciona?"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "paso",
+      "name": "Paso",
+      "settings": [
+        {
+          "type": "text",
+          "id": "titulo",
+          "label": "Título del paso",
+          "default": "Elige tu kit"
+        },
+        {
+          "type": "textarea",
+          "id": "descripcion",
+          "label": "Descripción",
+          "default": "Principiante, intermedio o experto. Por uvas, regiones o maridajes."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Cómo funciona",
+      "blocks": [
+        { "type": "paso", "settings": { "titulo": "Elige tu kit", "descripcion": "Principiante, intermedio o experto. Por uvas, regiones o maridajes." } },
+        { "type": "paso", "settings": { "titulo": "Reúne a tus amigos", "descripcion": "El kit llega a casa listo para abrir. Ni apps ni complicaciones." } },
+        { "type": "paso", "settings": { "titulo": "Abre y juega", "descripcion": "Catad, puntuad, reíros. Y aprended sin daros cuenta." } }
+      ]
+    }
+  ]
+}
+{% endschema %}
